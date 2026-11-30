@@ -1154,6 +1154,7 @@ console_bridge(){
     local label="$1"
     local title_pattern="$2"
     local command attempt
+    local -a focus=()
 
     while IFS= read -r command; do
         command="${command%$'\r'}"
@@ -1169,7 +1170,11 @@ console_bridge(){
             continue
         fi
 
-        if XAUTHORITY="${console_xauthority}" DISPLAY="${console_display}" xdotool type --window "${console_window}" --clearmodifiers --delay 1 "${command}" \
+        if [[ "${SRCDS_APPID}" == "2857200" ]]; then
+            focus=(windowfocus "${console_window}")
+        fi
+
+        if XAUTHORITY="${console_xauthority}" DISPLAY="${console_display}" xdotool "${focus[@]}" type --window "${console_window}" --clearmodifiers --delay 1 "${command}" \
             && XAUTHORITY="${console_xauthority}" DISPLAY="${console_display}" xdotool key --window "${console_window}" Return; then
             echo "[${label}] Sent a console line to X window ${console_window} on ${console_display}."
         else
@@ -1181,7 +1186,8 @@ console_bridge(){
 startup_with_console_bridge(){
     local label="$1"
     local title_pattern="$2"
-    local bridge_pid server_status
+    local log_path="${3:-}"
+    local bridge_pid log_pid server_status
 
     MODIFIED_STARTUP=$(echo ${STARTUP} | sed -e 's/{{/${/g' -e 's/}}/}/g')
 
@@ -1196,17 +1202,26 @@ startup_with_console_bridge(){
     # The bridge is the sole reader of Wings console input; Wine inherits EOF.
     setsid /bin/bash -c "${MODIFIED_STARTUP}" </dev/null &
     server_pid=$!
+
+    if [[ -n "${log_path}" ]]; then
+        tail_log_file "${log_path}" "${server_pid}" 2>/dev/null &
+        log_pid=$!
+    fi
+
     wait "${server_pid}"
     server_status=$?
 
     kill "${bridge_pid}" 2>/dev/null || true
     wait "${bridge_pid}" 2>/dev/null || true
+    if [[ -n "${log_pid}" ]]; then
+        wait "${log_pid}" || true
+    fi
 
     return "${server_status}"
 }
 
 startup_abiotic_console(){
-    startup_with_console_bridge "abiotic-console-bridge" 'Server Console \(AbioticFactor\)'
+    startup_with_console_bridge "abiotic-console-bridge" 'Server Console \(AbioticFactor\)' 'AbioticFactor/Saved/Logs/AbioticFactor.log'
 }
 
 startup_moria(){
