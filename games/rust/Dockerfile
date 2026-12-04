@@ -3,7 +3,7 @@
 # Image: ghcr.io/sparkedhost/images:games-rust
 # ----------------------------------
 
-FROM node:22-slim
+FROM node:22-trixie-slim
 
 LABEL author="DevOps Team at Sparked Host" maintainer="devops@sparkedhost.com"
 
