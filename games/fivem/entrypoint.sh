@@ -187,9 +187,9 @@ generate_download_link(){
                 [[ -z "${FIVEM_VERSION}" ]] && return 0
                 page_data=$(printf '%s' "$release_page" | grep -oP '<script id="__NEXT_DATA__" type="application/json">\K.*?(?=</script>)')
                 DOWNLOAD_LINK=$(printf '%s' "$page_data" | jq -r --arg version "$FIVEM_VERSION" '
-                    .props.pageProps.legacy.latest.linux[] | select(.subtitle == ("build " + $version)) | .downloadURL
+                    .props.pageProps.legacy.latest.linux[] | select(.subtitle == ("build " + $version)) | .downloadURL // empty
                 ')
-                TARGET_VERSION=$(printf '%s' "$DOWNLOAD_LINK" | sed -nE 's#^.*/master/([0-9]+)-[^/]+/fx\.tar\.xz$#\1#p')
+                TARGET_VERSION="$FIVEM_VERSION"
             ;;
         esac
     fi
