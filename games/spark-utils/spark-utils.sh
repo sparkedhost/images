@@ -1014,7 +1014,8 @@ startup_pzomboid(){
         fi
     fi
 
-    regular_startup
+    # Keep per-file overrides in the game log without flooding the live console. Docker attach buffer kept getting flooded which froze the entire process
+    regular_startup > >(grep --line-buffered -vE '^LOG[[:space:]]+: Mod[[:space:]]+.*> mod ".+" overrides ') 2>&1
 }
 
 startup_squad(){
