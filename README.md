@@ -176,6 +176,7 @@
 ### Troubleshooting images
 
 - [`network-debian`](https://github.com/sparkedhost/images/blob/main/troubleshooting/network/Dockerfile)[^eol]
+- [`system`](https://github.com/sparkedhost/images/blob/main/troubleshooting/system/Dockerfile)
 
 ## Requesting changes
 
