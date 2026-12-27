@@ -12,8 +12,9 @@ USER root
 RUN curl -fsSL --retry 3 https://apollo-assets-s3.sparkedhost.us/nethernetproxy -o /usr/local/bin/nethernetproxy \
     && chmod 755 /usr/local/bin/nethernetproxy
 
+COPY ./bedrock/entrypoint.sh /entrypoint.sh
 COPY ./spark-utils/spark-utils.sh /spark-utils.sh
 
 USER container
 
-CMD ["/bin/bash", "-c", "source /spark-utils.sh && startup_bedrock"]
+CMD ["/bin/bash", "/entrypoint.sh"]
