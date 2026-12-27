@@ -167,9 +167,21 @@
 
 - [`db-tools`](https://github.com/sparkedhost/images/blob/main/databases/db-tools/Dockerfile)
 
+### Distro images
+
+- [`debian-12`](https://github.com/sparkedhost/images/blob/main/distros/debian/Dockerfile)
+- [`debian-13`](https://github.com/sparkedhost/images/blob/main/distros/debian/Dockerfile)
+- [`ubuntu-22.04`](https://github.com/sparkedhost/images/blob/main/distros/ubuntu/Dockerfile)
+- [`ubuntu-24.04`](https://github.com/sparkedhost/images/blob/main/distros/ubuntu/Dockerfile)
+- [`ubuntu-26.04`](https://github.com/sparkedhost/images/blob/main/distros/ubuntu/Dockerfile)
+- [`alpine-3.22`](https://github.com/sparkedhost/images/blob/main/distros/alpine/Dockerfile)
+- [`alpine-3.23`](https://github.com/sparkedhost/images/blob/main/distros/alpine/Dockerfile)
+- [`alpine-3.24`](https://github.com/sparkedhost/images/blob/main/distros/alpine/Dockerfile)
+- [`alpine-3.25`](https://github.com/sparkedhost/images/blob/main/distros/alpine/Dockerfile)
+
 ### Generic images
 
-- [`generic-debian`](https://github.com/sparkedhost/images/blob/main/generic/debian/Dockerfile)
+- [`generic-debian`](https://github.com/sparkedhost/images/blob/main/distros/debian/Dockerfile)
 - [`generic-mono`](https://github.com/sparkedhost/images/blob/main/generic/mono/Dockerfile)
 - [`generic-wine`](https://github.com/sparkedhost/images/blob/main/generic/wine/Dockerfile)
 

@@ -1,0 +1,35 @@
+name: Build distros
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "distros/**/*"
+      - .github/workflows/distros.yml
+
+jobs:
+  build:
+    name: "${{ matrix.distro }} ${{ matrix.version }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { distro: debian, version: "12", alias: ",ghcr.io/sparkedhost/images:generic-debian" }
+          - { distro: debian, version: "13" }
+          - { distro: ubuntu, version: "22.04" }
+          - { distro: ubuntu, version: "24.04" }
+          - { distro: ubuntu, version: "26.04" }
+          - { distro: alpine, version: "3.22" }
+          - { distro: alpine, version: "3.23" }
+          - { distro: alpine, version: "3.24" }
+          - { distro: alpine, version: "3.25" }
+    uses: ./.github/workflows/docker-build.yml
+    with:
+      context: ./distros
+      file: ./distros/${{ matrix.distro }}/Dockerfile
+      tags: ghcr.io/sparkedhost/images:${{ matrix.distro }}-${{ matrix.version }}${{ matrix.alias }}
+      build_args: |
+        VERSION=${{ matrix.version }}
+    secrets: inherit
